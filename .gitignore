@@ -1,0 +1,50 @@
+# Dependencies
+/node_modules/
+/vendor/
+
+# Build & Release Artifacts
+/build/
+/dist/
+/release/
+*.zip
+*.tar.gz
+
+# Test Coverage & Caches
+/coverage/
+/.phpunit.cache/
+.phpunit.result.cache
+/.eslintcache
+/.stylelintcache
+/playwright-report/
+/test-results/
+*.tsbuildinfo
+
+# Logs & Diagnostics
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+php_errors.log
+debug.log
+
+# Environment & Local Secrets
+.env
+.env.local
+.env.*.local
+wp-tests-config.php
+
+# LocalWP / WordPress Dev Artifacts (if accidentally placed in repo)
+/wp-content/
+local-xdebuginfo.php
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
