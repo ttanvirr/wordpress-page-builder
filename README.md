@@ -1,6 +1,6 @@
 # WP Page Builder *(Working Name)*
 
-> **Project Stage:** Phase 00 — Product Planning Complete (Pre-Implementation)
+> **Project Stage:** Phase 01 — Plugin Foundation (In Progress: `P01-T01` complete)
 > **Note:** "WP Page Builder" (`wp-page-builder`) is a provisional working name. Final commercial branding is pending trademark clearance (see [`docs/DECISIONS.md`](docs/DECISIONS.md#adr-001-provisional-working-name-and-branding-namespace)).
 
 An original, independently engineered visual page builder plugin for WordPress. Designed for commercial viability, clean server-side frontend rendering, strict theme isolation, and long-term extensibility.
@@ -54,9 +54,9 @@ All project planning, architecture, standards, and governance live in `docs/` an
 
 ---
 
-## Installing into LocalWP *(Planned — Starting Phase 01)*
+## Installing into LocalWP
 
-Once Phase 01 establishes the plugin bootstrap and build pipeline, the plugin will be installable into any LocalWP site without modifying WordPress core or LocalWP settings:
+The plugin can be installed into any LocalWP site without modifying WordPress core or LocalWP settings:
 
 1. Create or open a WordPress site in LocalWP (PHP 8.1+, WordPress 6.5+).
 2. Locate the site's plugins directory, typically:
@@ -67,14 +67,22 @@ Once Phase 01 establishes the plugin bootstrap and build pipeline, the plugin wi
    ```bash
    ln -s /absolute/path/to/wordpress-page-builder "$HOME/Local Sites/<site-name>/app/public/wp-content/plugins/wp-page-builder"
    ```
-4. Build editor assets (from Phase 01 onward):
+4. Install dependencies and build editor assets:
    ```bash
    npm install
    npm run build   # or npm start for watch mode
    ```
+   *(Optional for PHP linting/unit tests on your local machine: run `composer install`, then `composer test` and `composer phpcs`. The plugin includes a built-in PSR-4 fallback autoloader so LocalWP activation also works before Composer is installed.)*
 5. Open WordPress Admin (`<site-url>/wp-admin/plugins.php`) and activate **WP Page Builder**.
 
-*(No build scripts or plugin entry files exist yet in Phase 00. Exact build commands will be verified and updated in Phase 01.)*
+### Development & Verification Scripts
+- `npm run build` — Production build (`build/editor.js` + `build/editor.asset.php`)
+- `npm start` — Development watch build
+- `npm run typecheck` — Strict TypeScript check (`tsc --noEmit`)
+- `npm run lint:js` — WordPress ESLint check
+- `npm run test:js` — Jest + React Testing Library unit tests
+- `composer test` — PHPUnit unit tests (requires PHP 8.1+ & Composer)
+- `composer phpcs` — WordPress Coding Standards check (requires PHP 8.1+ & Composer)
 
 ---
 
@@ -82,8 +90,8 @@ Once Phase 01 establishes the plugin bootstrap and build pipeline, the plugin wi
 
 | Phase | Name | Status |
 | :--- | :--- | :--- |
-| **Phase 00** | Product Planning | Complete (Pending User Review) |
-| **Phase 01** | Plugin Foundation | Not Started |
+| **Phase 00** | Product Planning | Complete |
+| **Phase 01** | Plugin Foundation | In Progress (`P01-T01` Complete) |
 | **Phase 02** | Editor Shell | Not Started |
 | **Phase 03** | Layout Engine | Not Started |
 | **Phase 04** | Widget System | Not Started |

@@ -1,0 +1,141 @@
+<?php
+/**
+ * Main plugin composition root.
+ *
+ * @package WPPB
+ */
+
+declare(strict_types=1);
+
+namespace WPPB;
+
+/**
+ * Coordinates module bootstrapping and WordPress hook registration.
+ *
+ * @since 0.1.0
+ */
+final class Plugin {
+
+	/**
+	 * Singleton plugin instance.
+	 *
+	 * @since 0.1.0
+	 * @var self|null
+	 */
+	private static ?self $instance = null;
+
+	/**
+	 * Whether initialization has already run.
+	 *
+	 * @since 0.1.0
+	 * @var bool
+	 */
+	private bool $initialized = false;
+
+	/**
+	 * Prevent direct instantiation.
+	 *
+	 * @since 0.1.0
+	 */
+	private function __construct() {
+	}
+
+	/**
+	 * Retrieve the shared plugin instance.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @return self
+	 */
+	public static function instance(): self {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+
+		return self::$instance;
+	}
+
+	/**
+	 * Register core WordPress hooks once.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @return void
+	 */
+	public function init(): void {
+		if ( $this->initialized ) {
+			return;
+		}
+
+		$this->initialized = true;
+
+		add_action( 'init', array( $this, 'load_textdomain' ) );
+
+		/**
+		 * Fires once WP Page Builder core has finished initializing.
+		 *
+		 * @since 0.1.0
+		 *
+		 * @param Plugin $plugin Plugin instance.
+		 */
+		do_action( 'wppb_loaded', $this );
+	}
+
+	/**
+	 * Load plugin translations from the languages directory.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @return void
+	 */
+	public function load_textdomain(): void {
+		if ( ! defined( 'WPPB_PLUGIN_FILE' ) ) {
+			return;
+		}
+
+		load_plugin_textdomain(
+			'wp-page-builder',
+			false,
+			dirname( plugin_basename( WPPB_PLUGIN_FILE ) ) . '/languages'
+		);
+	}
+
+	/**
+	 * Return post types enabled for WP Page Builder editing.
+	 *
+	 * Defaults to WordPress pages (`page`) per PD-03, filterable via `wppb_supported_post_types`.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @return array<int, string>
+	 */
+	public function get_supported_post_types(): array {
+		$default_types = array( 'page' );
+
+		if ( ! function_exists( 'apply_filters' ) ) {
+			return $default_types;
+		}
+
+		/**
+		 * Filters the list of post types enabled for WP Page Builder.
+		 *
+		 * @since 0.1.0
+		 *
+		 * @param array<int, string> $post_types Supported post type slugs.
+		 */
+		$filtered = apply_filters( 'wppb_supported_post_types', $default_types );
+
+		if ( ! is_array( $filtered ) ) {
+			return $default_types;
+		}
+
+		$sanitized = array();
+		foreach ( $filtered as $post_type ) {
+			if ( is_string( $post_type ) && '' !== $post_type ) {
+				$sanitized[] = $post_type;
+			}
+		}
+
+		return array_values( array_unique( $sanitized ) );
+	}
+}

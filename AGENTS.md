@@ -1,7 +1,7 @@
 # AGENTS.md — AI Coding Agent & Contributor Instructions
 
-> **Status:** Phase 00 (Product Planning) complete. Plugin implementation has **not** started.
-> Do **not** begin Phase 01 or write plugin source code unless explicitly assigned a task by the user.
+> **Status:** Phase 01 (Plugin Foundation) in progress — `P01-T01` complete, awaiting user approval before `P01-T02`.
+> Do **not** begin subsequent tasks or phases unless explicitly assigned by the user.
 
 This document is the authoritative operating manual for every AI coding agent and developer working in this repository.
 

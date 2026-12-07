@@ -73,15 +73,16 @@ Every third-party library or asset added to this repository **must** be compatib
 | `@tiptap/react`, `@tiptap/starter-kit`, `@tiptap/extension-underline`, `@tiptap/extension-link` *(see `ADR-011`)* | Scoped rich-text editor for `text` widget | Phase 04 | MIT | Retain MIT license notice | Configured to strict `wp_kses` tag subset | Planned |
 | `lucide-react` / curated Lucide SVG paths *(candidate)* | Editor UI icons & curated Icon widget library | Phase 02 / 04 | ISC | Retain ISC license notice | Curated subset for PHP `IconRegistry` | Planned |
 
-### 4.2 Planned Development-Only Tooling *(Not Bundled in Release Zip — Phase 00)*
+### 4.2 Development-Only Tooling *(Not Bundled in Release Zip)*
 
-| Tool | Role | Planned Phase | Expected License | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| `@wordpress/scripts` | Webpack build, TypeScript, ESLint, Prettier, Jest (`wp-scripts test-unit-js`), `.asset.php` extraction | Phase 01 | GPL-2.0-or-later | Planned |
-| `typescript` | Static type checking | Phase 01 | Apache-2.0 (dev-only) | Planned |
-| `@testing-library/react` + `@testing-library/jest-dom` | React component testing with `@wordpress/scripts` Jest | Phase 01 | MIT | Planned |
-| `phpunit/phpunit` | PHP unit & integration tests | Phase 01 | BSD-3-Clause | Planned |
-| `squizlabs/php_codesniffer` + `wp-coding-standards/wpcs` | WordPress Coding Standards linting | Phase 01 | BSD-3-Clause / MIT | Planned |
-| `@playwright/test` | End-to-end browser tests | Phase 10 | Apache-2.0 (dev-only) | Planned |
-
-*(No packages are installed during Phase 00. Exact pinned versions and verified license strings will be recorded as packages are installed in Phase 01+.)*
+| Tool | Installed / Configured Version | Role | Phase | Verified License | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `@wordpress/scripts` | `30.27.0` | Webpack build, TypeScript, ESLint, Prettier, Jest (`wp-scripts test-unit-js`), `.asset.php` extraction | Phase 01 | `GPL-2.0-or-later` | Installed (`package.json`) |
+| `@wordpress/i18n` | `5.26.0` | Type definitions & Jest mock support (externalized to WP core `wp-i18n` at runtime) | Phase 01 | `GPL-2.0-or-later` | Installed (`package.json`) |
+| `react` / `react-dom` | `18.3.1` | Local Jest/RTL testing (externalized to WP core React at runtime) | Phase 01 | `MIT` | Installed (`package.json`) |
+| `@types/react` / `@types/react-dom` / `@types/jest` | `18.3.32` / `18.3.7` / `29.5.14` | TypeScript ambient types | Phase 01 | `MIT` | Installed (`package.json`) |
+| `typescript` | `5.9.3` | Static type checking (`tsc --noEmit`) | Phase 01 | `Apache-2.0` (dev-only) | Installed (`package.json`) |
+| `@testing-library/react` / `@testing-library/jest-dom` | `16.3.3` / `6.9.1` | React component testing with `@wordpress/scripts` Jest | Phase 01 | `MIT` | Installed (`package.json`) |
+| `phpunit/phpunit` | `^10.5` | PHP unit & integration tests | Phase 01 | `BSD-3-Clause` *(expected)* | Configured (`composer.json`, pending `composer install`) |
+| `squizlabs/php_codesniffer` + `wp-coding-standards/wpcs` + `dealerdirect/phpcodesniffer-composer-installer` | `^3.10` / `^3.1` / `^1.0` | WordPress Coding Standards linting | Phase 01 | `BSD-3-Clause` / `MIT` *(expected)* | Configured (`composer.json`, pending `composer install`) |
+| `@playwright/test` | — | End-to-end browser tests | Phase 10 | `Apache-2.0` (dev-only) | Planned |

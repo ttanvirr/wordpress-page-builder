@@ -72,7 +72,7 @@ This document tracks significant product and technical decisions using lightweig
 ---
 
 ### ADR-008: Conservative Uninstall Data Retention Policy
-- **Status:** Proposed *(Pending User Confirmation)*
+- **Status:** Accepted *(Confirmed by user for Phase 01)*
 - **Context:** Deleting all `_wppb_document` post meta automatically on plugin uninstall can cause irreversible data loss if a user accidentally deletes and reinstalls the plugin.
 - **Decision (Recommended):** On **deactivation**, delete nothing. On **uninstall** (`uninstall.php`), remove plugin-level options/transients and **preserve** post meta (`_wppb_document`) by default unless an explicit opt-in setting ("Remove all page builder data on uninstall") is enabled in a future settings screen.
 - **Consequences:** Protects user content from accidental deletion; leaves small dormant post meta entries if the user permanently abandons the plugin without opting into purge.
@@ -123,9 +123,9 @@ This document tracks significant product and technical decisions using lightweig
 
 | ID | Topic | Recommended Default | Decision Needed By |
 | :--- | :--- | :--- | :--- |
-| **PD-01** | Final commercial product name, plugin slug, and domain (trademark cleared) | Keep provisional `WP Page Builder` / `wp-page-builder` through MVP; rename before public launch | Before public release (or before Phase 01 if user already has a cleared name) |
+| **PD-01** | Final commercial product name, plugin slug, and domain (trademark cleared) | Keep provisional `WP Page Builder` / `wp-page-builder` through MVP; rename before public launch *(Confirmed for MVP)* | Before public release |
 | **PD-02** | `post_content` behavior when saving a builder page | Keep `_wppb_document` as source of truth and leave original `post_content` untouched (or optionally write clean stripped fallback HTML for SEO/deactivation resilience) | Phase 06 (Persistence) |
-| **PD-03** | Supported post types in MVP | Enable `page` by default, filterable via `wppb_supported_post_types` (optionally also enable `post`?) | Phase 01 (Plugin Foundation) |
+| **PD-03** | Supported post types in MVP | **Resolved:** Enable `page` by default, filterable via `wppb_supported_post_types` (implemented in `P01-T01`) | Resolved (`P01-T01`) |
 | **PD-04** | Cross-iframe DnD validation (`ADR-005`) | Prototype `@dnd-kit/core` + same-origin scaled iframe at the start of Phase 02 before finalizing `IframeViewport` | Phase 02 (Editor Shell) |
-| **PD-05** | Uninstall data retention policy (`ADR-008`) | Preserve `_wppb_document` post meta on uninstall by default; clean up options/transients | Phase 01 / Phase 10 |
+| **PD-05** | Uninstall data retention policy (`ADR-008`) | **Resolved:** Preserve `_wppb_document` post meta on uninstall by default; clean up plugin options/transients (implemented in `P01-T01`) | Resolved (`P01-T01`) |
 | **PD-06** | Page template width / full-width canvas mode | Render inside active theme's `the_content` container by default in MVP; evaluate adding an optional bundled "Blank Canvas" page template in Phase 07/10 | Phase 07 (Frontend Renderer) |
