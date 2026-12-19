@@ -82,7 +82,7 @@ When reading with `get_post_meta( $post_id, '_wppb_document', true )`, always va
 
 ## 6. Plugin Lifecycle Security (Activation, Deactivation, Uninstall)
 
-- **Activation:** Check minimum PHP (`8.1`) and WordPress (`6.5`) versions gracefully; if unmet, deactivate cleanly and display an admin notice instead of throwing a fatal error. Do not create unnecessary DB tables or write files to `wp-content/`.
+- **Activation:** Check minimum PHP (`8.1`) and WordPress (`6.6`) versions gracefully; if unmet, deactivate cleanly and display an admin notice instead of throwing a fatal error. Do not create unnecessary DB tables or write files to `wp-content/`.
 - **Deactivation:** Remove temporary scheduled hooks or transient caches if any exist. **Never delete user page data on deactivation**—users frequently deactivate plugins temporarily during troubleshooting.
 - **Uninstall (`uninstall.php`):**
   - Always check `if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) { exit; }`.

@@ -22,7 +22,7 @@
 	<arg name="basepath" value="."/>
 
 	<!-- Minimum PHP & WordPress version targets. -->
-	<config name="minimum_wp_version" value="6.5"/>
+	<config name="minimum_wp_version" value="6.6"/>
 	<config name="testVersion" value="8.1-"/>
 
 	<!-- Enforce full WordPress Coding Standards. -->

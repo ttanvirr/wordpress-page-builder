@@ -8,7 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-### Phase 01 — Plugin Foundation *(In Progress)*
+### Phase 01 — Plugin Foundation *(Implementation Complete — Pending PHP/LocalWP Verification)*
+
+#### Added (`P01-T02`)
+- WordPress Admin integration (`includes/Admin/AdminIntegration.php`): `"Edit with WP Page Builder"` row actions on supported post tables and a side launcher meta box in both Gutenberg and Classic Editor.
+- Authenticated standalone editor entry point (`includes/Admin/EditorPage.php` at `wp-admin/admin.php?action=wppb_edit&post={id}`) with `edit_post` capability checks, `nocache_headers()`, `X-Frame-Options: SAMEORIGIN`, `wp_enqueue_media()` + footer media template print hooks, graceful missing-build guard, and typed `window.wppbEditorConfig` injection.
+- Typed editor bootstrap config (`src/types/editorConfig.ts`) wired into `src/editor.tsx` and `src/components/EditorPlaceholder.tsx`.
+- PHPUnit unit tests for admin URL formatting, access-control branches, asset metadata loading, and config assembly (`tests/php/Unit/AdminIntegrationTest.php`), plus expanded Jest unit tests (`tests/js/EditorPlaceholder.test.tsx`).
+
+#### Changed (`P01-T02`)
+- Raised minimum supported WordPress version from `6.5+` to `6.6+` (`ADR-013`) across plugin headers, `WPPB\Lifecycle`, `phpcs.xml.dist`, tests, and documentation to align with Core's `react-jsx-runtime` handle.
 
 #### Added (`P01-T01`)
 - WordPress plugin bootstrap (`wp-page-builder.php`) with PHP 8.1+ / WordPress 6.5+ version guards, PSR-4 fallback autoloading, and activation/deactivation hooks.

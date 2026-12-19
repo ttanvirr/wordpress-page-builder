@@ -71,7 +71,7 @@ A phase or task is **never** complete solely because code compiles. Every featur
 Every phase that touches WordPress runtime, admin UI, REST endpoints, or frontend output must be verified against a LocalWP site using this repeatable protocol:
 
 1. **Environment Setup:**
-   - LocalWP site running PHP 8.1+ (and spot-checked on PHP 8.2/8.3 in Phase 10) and WordPress 6.5+.
+   - LocalWP site running PHP 8.1+ (and spot-checked on PHP 8.2/8.3 in Phase 10) and WordPress 6.6+.
    - `WP_DEBUG`, `WP_DEBUG_LOG`, and `SCRIPT_DEBUG` enabled in `wp-config.php`.
    - Repository symlinked into `wp-content/plugins/wp-page-builder/` with fresh production build (`npm run build`).
 2. **Smoke Verification Checklist:**
@@ -88,7 +88,7 @@ Every phase that touches WordPress runtime, admin UI, REST endpoints, or fronten
 
 Before marking Milestone 1 (MVP) complete:
 - **PHP Versions:** PHP 8.1 and PHP 8.2/8.3 (via LocalWP PHP version switcher and/or CI).
-- **WordPress Versions:** WordPress 6.5+ and latest stable 6.x.
+- **WordPress Versions:** WordPress 6.6+ and latest stable 6.x.
 - **Themes:** At least 1 default Block Theme + 1 Classic Theme.
 - **Browsers:** Latest Chrome + Firefox (and Safari/Edge if available on test machine).
 - **Scale Smoke Test:** A page with 50+ elements across nested containers saves cleanly, edits responsively without lag, and renders quickly on the frontend.

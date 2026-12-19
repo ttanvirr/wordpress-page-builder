@@ -43,23 +43,24 @@ final class LifecycleTest extends TestCase {
 	}
 
 	/**
-	 * Ensure WordPress versions below 6.5 are rejected.
+	 * Ensure WordPress versions below 6.6 are rejected.
 	 *
 	 * @return void
 	 */
 	public function test_rejects_wp_versions_below_minimum(): void {
 		$this->assertFalse( Lifecycle::meets_wp_requirement( '6.4' ) );
-		$this->assertFalse( Lifecycle::meets_wp_requirement( '6.4.3' ) );
+		$this->assertFalse( Lifecycle::meets_wp_requirement( '6.5' ) );
+		$this->assertFalse( Lifecycle::meets_wp_requirement( '6.5.5' ) );
 	}
 
 	/**
-	 * Ensure WordPress 6.5 and newer versions are accepted.
+	 * Ensure WordPress 6.6 and newer versions are accepted.
 	 *
 	 * @return void
 	 */
 	public function test_accepts_supported_wp_versions(): void {
-		$this->assertTrue( Lifecycle::meets_wp_requirement( '6.5' ) );
-		$this->assertTrue( Lifecycle::meets_wp_requirement( '6.5.2' ) );
+		$this->assertTrue( Lifecycle::meets_wp_requirement( '6.6' ) );
+		$this->assertTrue( Lifecycle::meets_wp_requirement( '6.6.2' ) );
 		$this->assertTrue( Lifecycle::meets_wp_requirement( '6.7.1' ) );
 	}
 

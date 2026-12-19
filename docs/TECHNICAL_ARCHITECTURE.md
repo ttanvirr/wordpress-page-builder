@@ -66,7 +66,7 @@ Every core technology choice was evaluated against four criteria: **WordPress co
   - Because `admin_action_wppb_edit` bypasses `admin-header.php` and `admin-footer.php`, the standalone editor shell template must explicitly call `wp_enqueue_media()` and run the required WordPress asset print hooks (`wp_print_styles()`, `print_head_scripts()`, `wp_print_footer_scripts()`, and `do_action( 'admin_print_footer_scripts' )` / `wp_print_media_templates()`) so the WordPress Media Library modal (`wp.media`) renders reliably.
 
 ### 2.2 PHP Version & WordPress Core APIs
-- **Target:** **PHP 8.1+** and **WordPress 6.5+**.
+- **Target:** **PHP 8.1+** and **WordPress 6.6+** *(updated from 6.5+ in `P01-T02` to align with Core `react-jsx-runtime` emitted by `@wordpress/scripts` v30)*.
 - **Advantages:** Typed class properties, `readonly` DTOs, backed enums (e.g., breakpoints, node types), `match` expressions, strict return types, and modern WordPress REST/script APIs. Supported out of the box by LocalWP.
 - **Disadvantages:** Sites running legacy PHP 7.4 or very old WordPress versions cannot install the plugin. This is an acceptable commercial trade-off given PHP 7.4/8.0 EOL status.
 - **Autoloading:** PSR-4 autoloading under `WPPB\` mapped to `includes/` via Composer (`composer dump-autoload --classmap-authoritative` for release builds), with zero heavy runtime PHP framework dependencies.

@@ -1,6 +1,6 @@
 # WP Page Builder *(Working Name)*
 
-> **Project Stage:** Phase 01 — Plugin Foundation (In Progress: `P01-T01` complete)
+> **Project Stage:** Phase 01 — Plugin Foundation (`P01-T01` & `P01-T02` Complete; Pending PHP/LocalWP Verification)
 > **Note:** "WP Page Builder" (`wp-page-builder`) is a provisional working name. Final commercial branding is pending trademark clearance (see [`docs/DECISIONS.md`](docs/DECISIONS.md#adr-001-provisional-working-name-and-branding-namespace)).
 
 An original, independently engineered visual page builder plugin for WordPress. Designed for commercial viability, clean server-side frontend rendering, strict theme isolation, and long-term extensibility.
@@ -47,7 +47,7 @@ All project planning, architecture, standards, and governance live in `docs/` an
 ## Planned Target Environment
 
 - **Local Development:** [LocalWP](https://localwp.com/) (standard WordPress site, no core or LocalWP modifications required)
-- **WordPress:** 6.5+ (tested on latest 6.x)
+- **WordPress:** 6.6+ (tested on latest 6.x)
 - **PHP:** 8.1+
 - **Node.js (build tooling only):** 20 LTS+
 - **Themes:** Compatible with standard WordPress block themes (e.g., Twenty Twenty-Four / Twenty Twenty-Five) and classic themes
@@ -58,7 +58,7 @@ All project planning, architecture, standards, and governance live in `docs/` an
 
 The plugin can be installed into any LocalWP site without modifying WordPress core or LocalWP settings:
 
-1. Create or open a WordPress site in LocalWP (PHP 8.1+, WordPress 6.5+).
+1. Create or open a WordPress site in LocalWP (PHP 8.1+, WordPress 6.6+).
 2. Locate the site's plugins directory, typically:
    - macOS: `~/Local Sites/<site-name>/app/public/wp-content/plugins/`
    - Linux: `~/Local Sites/<site-name>/app/public/wp-content/plugins/`
@@ -91,7 +91,7 @@ The plugin can be installed into any LocalWP site without modifying WordPress co
 | Phase | Name | Status |
 | :--- | :--- | :--- |
 | **Phase 00** | Product Planning | Complete |
-| **Phase 01** | Plugin Foundation | In Progress (`P01-T01` Complete) |
+| **Phase 01** | Plugin Foundation | Implementation Complete (Pending PHP/LocalWP Verification) |
 | **Phase 02** | Editor Shell | Not Started |
 | **Phase 03** | Layout Engine | Not Started |
 | **Phase 04** | Widget System | Not Started |

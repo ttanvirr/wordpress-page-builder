@@ -119,6 +119,14 @@ This document tracks significant product and technical decisions using lightweig
 
 ---
 
+### ADR-013: Minimum Supported WordPress Version — WordPress `6.6+`
+- **Status:** Accepted *(Approved by user prior to `P01-T02`)*
+- **Context:** `@wordpress/scripts` v30 compiles modern React JSX using the automatic runtime (`react/jsx-runtime`), emitting `'react-jsx-runtime'` in `build/editor.asset.php`. WordPress Core introduced the `react-jsx-runtime` script handle in **WordPress 6.6**.
+- **Decision:** Set the minimum supported WordPress version to **`6.6+`** (keeping **PHP `8.1+`**), following standard commercial WordPress plugin support windows ("L-2" major releases) while avoiding custom Babel/webpack overrides.
+- **Consequences:** Clean zero-override `@wordpress/scripts` builds, tiny editor bundles, and full compatibility with active LocalWP and maintained WordPress sites.
+
+---
+
 ## 2. Pending Decisions Register (Awaiting User Input / Future Gate)
 
 | ID | Topic | Recommended Default | Decision Needed By |

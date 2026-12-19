@@ -68,7 +68,7 @@ If the task conflicts with an Accepted ADR in `docs/DECISIONS.md`, conflicts wit
 - Avoid unnecessary dependencies; any justified new package or asset must be GPLv2+ compatible and recorded in `docs/COPYRIGHT_AND_LICENSING.md`.
 - Follow the established naming conventions (`WPPB\`, `WPPB_`, `wppb_`, `_wppb_*`, `wppb/v1`, `wppb-`, `wppb-editor-`, `wp-page-builder`).
 - Write modular, readable, maintainable code.
-- Maintain compatibility with documented platform targets (PHP 8.1+, WordPress 6.5+, Node 20 LTS+ for dev tooling).
+- Maintain compatibility with documented platform targets (PHP 8.1+, WordPress 6.6+, Node 20 LTS+ for dev tooling).
 - Apply strict WordPress security practices (capability checks, nonce verification, input validation/sanitization, output escaping, `wp_slash()` before `update_post_meta()`, CSS allowlisting, and treating saved JSON as untrusted on render).
 - Scope all frontend CSS strictly under `.wppb-document` / `.wppb-doc-{post_id}` and never load React or editor JavaScript on the public frontend.
 - Never copy proprietary code, icons, assets, schemas, or distinctive designs from Elementor or any other page builder.

@@ -43,7 +43,7 @@ flowchart TD
 - **Depends On:** Phase 00
 - **Objective:** Create a clean, installable WordPress plugin skeleton with build tooling, PHP autoloading, linters, test harnesses, and WordPress Admin integration.
 - **Deliverables:**
-  - `wp-page-builder.php` bootstrap file with proper plugin header, version checks (PHP 8.1+, WP 6.5+), and activation/deactivation hooks.
+  - `wp-page-builder.php` bootstrap file with proper plugin header, version checks (PHP 8.1+, WP 6.6+), and activation/deactivation hooks.
   - `uninstall.php` skeleton respecting the documented data retention policy.
   - Composer PSR-4 autoloading (`WPPB\` → `includes/`), PHPUnit + PHPCS (WPCS) configuration.
   - Node.js / `@wordpress/scripts` + TypeScript + ESLint + Jest (`wp-scripts test-unit-js`) + React Testing Library build and test setup.
@@ -205,7 +205,7 @@ flowchart TD
 - **Objective:** Harden security, accessibility, performance, cross-theme compatibility, documentation, and release packaging for Milestone 1 completion.
 - **Deliverables:**
   - Full security audit against `docs/SECURITY_GUIDELINES.md` (XSS payloads, CSRF/nonce checks, capability matrix, CSS injection, media/video URL abuse, uninstall cleanup).
-  - Compatibility verification across supported PHP (8.1, 8.2, 8.3) and WordPress (6.5+) versions and at least two themes on LocalWP.
+  - Compatibility verification across supported PHP (8.1, 8.2, 8.3) and WordPress (6.6+) versions and at least two themes on LocalWP.
   - Accessibility audit of Editor UI (keyboard navigation, ARIA labels, contrast) and frontend output (semantic headings, alt text, focus-visible styles).
   - Performance verification (frontend HTML weight, inline CSS size, zero frontend JS, editor interaction smoothness on a 50+ element page).
   - End-to-end smoke test suite (Playwright or equivalent) + final release build script producing an installable `wp-page-builder.zip` that bundles compiled `build/` assets and production-only `vendor/` autoloader (`composer install --no-dev --optimize-autoloader`) while excluding dev/test files.

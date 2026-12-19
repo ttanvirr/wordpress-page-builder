@@ -3,7 +3,7 @@
  * Plugin Name:       WP Page Builder
  * Description:       An original visual page builder for WordPress with scoped, server-rendered frontend output.
  * Version:           0.1.0
- * Requires at least: 6.5
+ * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            WP Page Builder Contributors
  * License:           GPL-2.0-or-later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'WPPB_VERSION', '0.1.0' );
 define( 'WPPB_MIN_PHP_VERSION', '8.1' );
-define( 'WPPB_MIN_WP_VERSION', '6.5' );
+define( 'WPPB_MIN_WP_VERSION', '6.6' );
 define( 'WPPB_PLUGIN_FILE', __FILE__ );
 define( 'WPPB_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WPPB_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

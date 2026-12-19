@@ -30,7 +30,7 @@ final class Lifecycle {
 	 * @since 0.1.0
 	 * @var string
 	 */
-	public const MIN_WP_VERSION = '6.5';
+	public const MIN_WP_VERSION = '6.6';
 
 	/**
 	 * Check whether a PHP version meets the minimum requirement.

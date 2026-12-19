@@ -1,6 +1,6 @@
 # AGENTS.md — AI Coding Agent & Contributor Instructions
 
-> **Status:** Phase 01 (Plugin Foundation) in progress — `P01-T01` complete, awaiting user approval before `P01-T02`.
+> **Status:** Phase 01 (Plugin Foundation) implementation complete (`P01-T01` and `P01-T02` done; pending PHP/Composer & LocalWP verification and user approval before Phase 02).
 > Do **not** begin subsequent tasks or phases unless explicitly assigned by the user.
 
 This document is the authoritative operating manual for every AI coding agent and developer working in this repository.

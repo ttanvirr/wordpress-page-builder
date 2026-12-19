@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 namespace WPPB;
 
+use WPPB\Admin\AdminIntegration;
+use WPPB\Admin\EditorPage;
+
 /**
  * Coordinates module bootstrapping and WordPress hook registration.
  *
@@ -70,6 +73,11 @@ final class Plugin {
 		$this->initialized = true;
 
 		add_action( 'init', array( $this, 'load_textdomain' ) );
+
+		if ( function_exists( 'is_admin' ) && is_admin() ) {
+			( new AdminIntegration( $this ) )->register();
+			( new EditorPage( $this ) )->register();
+		}
 
 		/**
 		 * Fires once WP Page Builder core has finished initializing.
