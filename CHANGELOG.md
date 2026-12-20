@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Phase 04 — Widget System *(In Progress)*
+
+#### Added (`P04-T01`)
+- Curated 24-icon ISC-licensed SVG `IconRegistry` (`includes/Widgets/IconRegistry.php`, `ADR-007`) extracted from installed `lucide-react@1.94.0`.
+- Extensible PHP widget architecture: `WidgetInterface`, `AbstractWidget` (schema default hydration, strict URL/HTML/color/dimension/rich-text sanitizers, canonical YouTube/Vimeo embed parser), `RenderContext`, and `WidgetRegistry` firing `wppb_register_widgets`.
+- `ContainerWidget` and all 9 MVP core widgets under `includes/Widgets/Core/` (`heading`, `text`, `button`, `divider`, `spacer`, `icon`, `icon-box`, `image`, `video`).
+- Wired registries into `WPPB\Plugin` and exposed serialized `widgets` + `icons` in `EditorPage::build_editor_config()`.
+- Added PHPUnit tests (`tests/php/Unit/WidgetRegistryTest.php`, expanded `tests/php/Unit/AdminIntegrationTest.php`).
+
 ### Phase 03 — Layout Engine *(Implementation Complete — Pending LocalWP Verification)*
 
 #### Added (`P03-T02`)

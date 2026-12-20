@@ -171,6 +171,8 @@ final class AdminIntegrationTest extends TestCase {
 		$this->assertSame( '0.1.0', $config['pluginVersion'] );
 		$this->assertSame( '', $config['frontendBaseCssUrl'] );
 		$this->assertSame( '', $config['canvasDefaultsCssUrl'] );
+		$this->assertSame( array(), $config['widgets'] );
+		$this->assertSame( array(), $config['icons'] );
 
 		$config_with_css = EditorPage::build_editor_config(
 			42,

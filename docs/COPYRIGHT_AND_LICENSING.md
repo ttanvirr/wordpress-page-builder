@@ -71,7 +71,7 @@ Every third-party library or asset added to this repository **must** be compatib
 | `zustand` | Editor client state management (`5.1.0`) | Phase 02 | MIT | Retain MIT license notice | None | Installed (`package.json`, `P02-T02`) |
 | `@dnd-kit/core` (`6.3.1`; transitive `@dnd-kit/utilities` `3.2.2`, `@dnd-kit/accessibility` `3.1.1`) | Cross-iframe drag-and-drop engine (bundled in editor JS) | Phase 02 / 03 | MIT | Retain MIT license notice | None | Installed (`package.json`, `ADR-005` accepted in `P02-T01`) |
 | `@tiptap/react`, `@tiptap/starter-kit`, `@tiptap/extension-underline`, `@tiptap/extension-link` *(see `ADR-011`)* | Scoped rich-text editor for `text` widget | Phase 04 | MIT | Retain MIT license notice | Configured to strict `wp_kses` tag subset | Planned |
-| `lucide-react` (`1.94.0`) | Editor UI icons (bundled, tree-shaken; curated Lucide SVG paths planned for PHP `IconRegistry` in Phase 04) | Phase 02 / 04 | ISC | Retain ISC license notice | None | Installed (`package.json`, `P02-T02`) |
+| `lucide-react` (`1.94.0`) + 24 curated Lucide SVG paths in `includes/Widgets/IconRegistry.php` | Editor UI icons (bundled, tree-shaken) and server-side curated SVG icon registry (`ADR-007`) | Phase 02 / 04 | ISC | Retain ISC license notice | Curated 24-icon subset extracted from `lucide-react` | Installed (`package.json`, `P02-T02`, `P04-T01`) |
 
 ### 4.2 Development-Only Tooling *(Not Bundled in Release Zip)*
 

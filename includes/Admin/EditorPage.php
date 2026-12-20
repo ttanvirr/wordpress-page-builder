@@ -181,8 +181,10 @@ final class EditorPage {
 	 * @param string $rest_url                Base REST API URL for `wppb/v1/`.
 	 * @param string $rest_nonce              WordPress `wp_rest` nonce.
 	 * @param string $plugin_version          Plugin version string.
-	 * @param string $frontend_base_css_url   Optional URL to `assets/css/frontend-base.css` loaded inside iframe.
-	 * @param string $canvas_defaults_css_url Optional URL to `assets/css/canvas-defaults.css` loaded inside iframe.
+	 * @param string                           $frontend_base_css_url   Optional URL to `assets/css/frontend-base.css` loaded inside iframe.
+	 * @param string                           $canvas_defaults_css_url Optional URL to `assets/css/canvas-defaults.css` loaded inside iframe.
+	 * @param array<int, array<string, mixed>> $widgets                 Optional serialized widget schemas.
+	 * @param array<string, array<string, string>> $icons               Optional curated icon definitions.
 	 * @return array<string, mixed>
 	 */
 	public static function build_editor_config(
@@ -196,7 +198,9 @@ final class EditorPage {
 		string $rest_nonce,
 		string $plugin_version,
 		string $frontend_base_css_url = '',
-		string $canvas_defaults_css_url = ''
+		string $canvas_defaults_css_url = '',
+		array $widgets = array(),
+		array $icons = array()
 	): array {
 		return array(
 			'postId'               => $post_id,
@@ -210,6 +214,8 @@ final class EditorPage {
 			'pluginVersion'        => $plugin_version,
 			'frontendBaseCssUrl'   => $frontend_base_css_url,
 			'canvasDefaultsCssUrl' => $canvas_defaults_css_url,
+			'widgets'              => $widgets,
+			'icons'                => $icons,
 		);
 	}
 
@@ -325,6 +331,9 @@ final class EditorPage {
 		$frontend_base_css_url   = WPPB_PLUGIN_URL . 'assets/css/frontend-base.css?ver=' . rawurlencode( WPPB_VERSION );
 		$canvas_defaults_css_url = WPPB_PLUGIN_URL . 'assets/css/canvas-defaults.css?ver=' . rawurlencode( WPPB_VERSION );
 
+		$widget_registry = $this->plugin->get_widget_registry();
+		$widget_registry->register_core_widgets();
+
 		$config = self::build_editor_config(
 			$post_id,
 			get_the_title( $post ),
@@ -336,7 +345,9 @@ final class EditorPage {
 			wp_create_nonce( 'wp_rest' ),
 			WPPB_VERSION,
 			esc_url_raw( $frontend_base_css_url ),
-			esc_url_raw( $canvas_defaults_css_url )
+			esc_url_raw( $canvas_defaults_css_url ),
+			$widget_registry->get_schemas(),
+			$this->plugin->get_icon_registry()->get_all()
 		);
 
 		$encoded_config = wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP );

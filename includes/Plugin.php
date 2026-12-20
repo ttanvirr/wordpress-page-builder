@@ -11,6 +11,8 @@ namespace WPPB;
 
 use WPPB\Admin\AdminIntegration;
 use WPPB\Admin\EditorPage;
+use WPPB\Widgets\IconRegistry;
+use WPPB\Widgets\WidgetRegistry;
 
 /**
  * Coordinates module bootstrapping and WordPress hook registration.
@@ -34,6 +36,22 @@ final class Plugin {
 	 * @var bool
 	 */
 	private bool $initialized = false;
+
+	/**
+	 * Shared curated SVG icon registry.
+	 *
+	 * @since 0.1.0
+	 * @var IconRegistry|null
+	 */
+	private ?IconRegistry $icon_registry = null;
+
+	/**
+	 * Shared widget registry.
+	 *
+	 * @since 0.1.0
+	 * @var WidgetRegistry|null
+	 */
+	private ?WidgetRegistry $widget_registry = null;
 
 	/**
 	 * Prevent direct instantiation.
@@ -73,6 +91,7 @@ final class Plugin {
 		$this->initialized = true;
 
 		add_action( 'init', array( $this, 'load_textdomain' ) );
+		add_action( 'init', array( $this, 'register_widgets' ), 10 );
 
 		if ( function_exists( 'is_admin' ) && is_admin() ) {
 			( new AdminIntegration( $this ) )->register();
@@ -106,6 +125,47 @@ final class Plugin {
 			false,
 			dirname( plugin_basename( WPPB_PLUGIN_FILE ) ) . '/languages'
 		);
+	}
+
+	/**
+	 * Register core widgets and fire `wppb_register_widgets`.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @return void
+	 */
+	public function register_widgets(): void {
+		$this->get_widget_registry()->register_core_widgets();
+	}
+
+	/**
+	 * Return the shared curated SVG icon registry.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @return IconRegistry
+	 */
+	public function get_icon_registry(): IconRegistry {
+		if ( null === $this->icon_registry ) {
+			$this->icon_registry = new IconRegistry();
+		}
+
+		return $this->icon_registry;
+	}
+
+	/**
+	 * Return the shared widget registry instance.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @return WidgetRegistry
+	 */
+	public function get_widget_registry(): WidgetRegistry {
+		if ( null === $this->widget_registry ) {
+			$this->widget_registry = new WidgetRegistry();
+		}
+
+		return $this->widget_registry;
 	}
 
 	/**
