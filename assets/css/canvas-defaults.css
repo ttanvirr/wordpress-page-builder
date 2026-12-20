@@ -1,0 +1,262 @@
+/**
+ * WP Page Builder — Editor Iframe Neutral Canvas Defaults
+ *
+ * Loaded ONLY inside the isolated editor preview iframe (never on the public
+ * frontend). Provides neutral layout defaults plus editor-only selection
+ * outlines, empty container drop zones, and drag-and-drop insertion bars.
+ */
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100%;
+	background: #ffffff;
+	color: #0f172a;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+#wppb-canvas-root {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.wppb-document-canvas {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 36px 24px 48px;
+}
+
+.wppb-canvas-empty-state {
+	margin: auto;
+	width: 100%;
+	max-width: 440px;
+	padding: 36px 28px;
+	border: 2px dashed #cbd5e1;
+	border-radius: 8px;
+	background: #f8fafc;
+	text-align: center;
+}
+
+.wppb-canvas-empty-title {
+	margin: 0 0 8px;
+	font-size: 18px;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+.wppb-canvas-empty-description {
+	margin: 0 0 20px;
+	font-size: 14px;
+	color: #475569;
+}
+
+.wppb-canvas-empty-cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 18px;
+	border: 1px solid #2563eb;
+	border-radius: 6px;
+	background: #2563eb;
+	color: #ffffff;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 120ms ease, border-color 120ms ease;
+}
+
+.wppb-canvas-empty-cta:hover {
+	background: #1d4ed8;
+	border-color: #1d4ed8;
+}
+
+.wppb-canvas-empty-cta:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+/* Editor-only Container Node & Selection Overlay */
+.wppb-canvas-node {
+	position: relative;
+	flex: 1 1 auto;
+	gap: 12px;
+	padding: 18px;
+	border: 1px dashed #cbd5e1;
+	border-radius: 4px;
+	background: #ffffff;
+	cursor: grab;
+	outline: none;
+	user-select: none;
+	touch-action: none;
+	transition: border-color 120ms ease, background 120ms ease, opacity 120ms ease;
+}
+
+.wppb-canvas-node.is-empty {
+	min-height: 88px;
+}
+
+.wppb-canvas-node.is-hovered {
+	border: 1px dashed rgba(37, 99, 235, 0.55);
+}
+
+.wppb-canvas-node.is-selected {
+	border: 2px solid #2563eb;
+	padding: 17px;
+}
+
+.wppb-canvas-node:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+.wppb-canvas-node.is-dragging {
+	opacity: 0.4;
+}
+
+.wppb-canvas-node.is-drop-inside {
+	border: 2px solid #0ea5e9;
+	background: #f0f9ff;
+}
+
+.wppb-container-empty-hint {
+	margin: auto;
+	padding: 16px;
+	text-align: center;
+	color: #94a3b8;
+	font-size: 13px;
+	font-weight: 500;
+	pointer-events: none;
+}
+
+/* Floating Selection Pill */
+.wppb-selection-pill {
+	position: absolute;
+	top: -26px;
+	left: -2px;
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	height: 24px;
+	padding: 0 4px 0 8px;
+	border-radius: 4px 4px 0 0;
+	background: #2563eb;
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	z-index: 20;
+	cursor: default;
+	white-space: nowrap;
+}
+
+.wppb-selection-label {
+	margin-right: 4px;
+	max-width: 140px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.wppb-selection-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border: 0;
+	border-radius: 3px;
+	background: transparent;
+	color: #ffffff;
+	cursor: pointer;
+}
+
+.wppb-selection-action:hover {
+	background: rgba(255, 255, 255, 0.22);
+}
+
+.wppb-selection-action.is-danger:hover {
+	background: #dc2626;
+}
+
+/* 2px High-Visibility Drag-and-Drop Insertion Indicator */
+.wppb-drop-indicator {
+	position: absolute;
+	background: #0ea5e9;
+	border-radius: 999px;
+	pointer-events: none;
+	z-index: 30;
+}
+
+.wppb-drop-indicator.is-vertical {
+	left: 0;
+	right: 0;
+	height: 3px;
+}
+
+.wppb-drop-indicator.is-vertical.is-before {
+	top: -4px;
+}
+
+.wppb-drop-indicator.is-vertical.is-after {
+	bottom: -4px;
+}
+
+.wppb-drop-indicator.is-horizontal {
+	top: 0;
+	bottom: 0;
+	width: 3px;
+}
+
+.wppb-drop-indicator.is-horizontal.is-before {
+	left: -4px;
+}
+
+.wppb-drop-indicator.is-horizontal.is-after {
+	right: -4px;
+}
+
+.wppb-canvas-viewport-chip {
+	display: inline-flex;
+	align-items: center;
+	align-self: center;
+	margin-top: auto;
+	padding: 4px 10px;
+	border-radius: 999px;
+	border: 1px solid #e2e8f0;
+	background: #ffffff;
+	color: #475569;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.wppb-canvas-viewport-chip::before {
+	content: "Active @media: Desktop (>1024px)";
+}
+
+@media (max-width: 1024px) {
+	.wppb-canvas-viewport-chip::before {
+		content: "Active @media: Tablet (<=1024px)";
+	}
+}
+
+@media (max-width: 767px) {
+	.wppb-document-canvas {
+		padding: 28px 16px 32px;
+	}
+
+	.wppb-canvas-empty-state {
+		padding: 28px 18px;
+	}
+
+	.wppb-canvas-viewport-chip::before {
+		content: "Active @media: Mobile (<=767px)";
+	}
+}

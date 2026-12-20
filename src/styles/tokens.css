@@ -1,0 +1,32 @@
+/**
+ * WP Page Builder — Original Editor UI Design Tokens
+ *
+ * Light-neutral slate workspace with crisp indigo-blue focus accents per
+ * docs/UI_UX_GUIDELINES.md. Strictly scoped to the admin editor shell.
+ */
+
+:root {
+	--wppb-ui-canvas-backdrop: #eef2f6;
+	--wppb-ui-surface: #ffffff;
+	--wppb-ui-surface-subtle: #f8fafc;
+	--wppb-ui-surface-hover: #f1f5f9;
+	--wppb-ui-border: #e2e8f0;
+	--wppb-ui-border-strong: #cbd5e1;
+	--wppb-ui-text-primary: #0f172a;
+	--wppb-ui-text-secondary: #475569;
+	--wppb-ui-text-muted: #94a3b8;
+	--wppb-ui-accent: #2563eb;
+	--wppb-ui-accent-hover: #1d4ed8;
+	--wppb-ui-accent-soft: #eff6ff;
+	--wppb-ui-drop-line: #0ea5e9;
+	--wppb-ui-danger: #dc2626;
+	--wppb-ui-success: #16a34a;
+	--wppb-ui-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--wppb-ui-radius-sm: 4px;
+	--wppb-ui-radius-md: 6px;
+	--wppb-ui-toolbar-height: 52px;
+	--wppb-ui-left-panel-width: 260px;
+	--wppb-ui-right-panel-width: 300px;
+	--wppb-ui-shadow-canvas: 0 4px 24px rgba(15, 23, 42, 0.1);
+	--wppb-ui-shadow-toast: 0 10px 28px rgba(15, 23, 42, 0.14);
+}

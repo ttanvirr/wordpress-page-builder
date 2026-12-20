@@ -8,6 +8,8 @@ export interface WppbEditorConfig {
 	restUrl: string;
 	restNonce: string;
 	pluginVersion: string;
+	frontendBaseCssUrl?: string;
+	canvasDefaultsCssUrl?: string;
 }
 
 declare global {

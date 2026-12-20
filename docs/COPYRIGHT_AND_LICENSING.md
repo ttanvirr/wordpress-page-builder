@@ -68,10 +68,10 @@ Every third-party library or asset added to this repository **must** be compatib
 | Package / Asset | Role | Planned Phase | Expected License | Attribution Required | Modifications | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | WordPress Core (`react`, `react-dom`, `wp-api-fetch`, `wp-i18n`, `wp-media`) | Externalized via `@wordpress/scripts` (not bundled) | Phase 01 | GPL-2.0-or-later | Standard WP runtime | None | Planned |
-| `zustand` | Editor client state management | Phase 02 | MIT | Retain MIT license notice | None | Planned |
-| `@dnd-kit/core` *(candidate — see `ADR-005`)* | Drag-and-drop engine | Phase 02 / 03 | MIT | Retain MIT license notice | None | Pending Phase 02 Spike |
+| `zustand` | Editor client state management (`5.1.0`) | Phase 02 | MIT | Retain MIT license notice | None | Installed (`package.json`, `P02-T02`) |
+| `@dnd-kit/core` (`6.3.1`; transitive `@dnd-kit/utilities` `3.2.2`, `@dnd-kit/accessibility` `3.1.1`) | Cross-iframe drag-and-drop engine (bundled in editor JS) | Phase 02 / 03 | MIT | Retain MIT license notice | None | Installed (`package.json`, `ADR-005` accepted in `P02-T01`) |
 | `@tiptap/react`, `@tiptap/starter-kit`, `@tiptap/extension-underline`, `@tiptap/extension-link` *(see `ADR-011`)* | Scoped rich-text editor for `text` widget | Phase 04 | MIT | Retain MIT license notice | Configured to strict `wp_kses` tag subset | Planned |
-| `lucide-react` / curated Lucide SVG paths *(candidate)* | Editor UI icons & curated Icon widget library | Phase 02 / 04 | ISC | Retain ISC license notice | Curated subset for PHP `IconRegistry` | Planned |
+| `lucide-react` (`1.94.0`) | Editor UI icons (bundled, tree-shaken; curated Lucide SVG paths planned for PHP `IconRegistry` in Phase 04) | Phase 02 / 04 | ISC | Retain ISC license notice | None | Installed (`package.json`, `P02-T02`) |
 
 ### 4.2 Development-Only Tooling *(Not Bundled in Release Zip)*
 

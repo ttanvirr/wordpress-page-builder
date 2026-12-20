@@ -1,5 +1,8 @@
 import { createRoot, type Root } from 'react-dom/client';
-import { EditorPlaceholder } from './components/EditorPlaceholder';
+import { EditorShell } from './editor/EditorShell';
+import { useEditorStore } from './store/useEditorStore';
+import './styles/tokens.css';
+import './styles/editor.css';
 import type { WppbEditorConfig } from './types/editorConfig';
 
 /**
@@ -44,13 +47,12 @@ export function mountEditor(
 			? parsedAttrId
 			: undefined );
 
+	useEditorStore
+		.getState()
+		.hydrateFromConfig( resolvedConfig, resolvedPostId );
+
 	const root = createRoot( container );
-	root.render(
-		<EditorPlaceholder
-			postId={ resolvedPostId }
-			config={ resolvedConfig }
-		/>
-	);
+	root.render( <EditorShell /> );
 
 	return root;
 }

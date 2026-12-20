@@ -169,5 +169,30 @@ final class AdminIntegrationTest extends TestCase {
 		$this->assertSame( 'https://example.local/wp-json/wppb/v1/', $config['restUrl'] );
 		$this->assertSame( 'nonce_value', $config['restNonce'] );
 		$this->assertSame( '0.1.0', $config['pluginVersion'] );
+		$this->assertSame( '', $config['frontendBaseCssUrl'] );
+		$this->assertSame( '', $config['canvasDefaultsCssUrl'] );
+
+		$config_with_css = EditorPage::build_editor_config(
+			42,
+			'Landing Page',
+			'draft',
+			true,
+			'https://example.local/wp-admin/post.php?post=42&action=edit',
+			'https://example.local/?page_id=42&preview=true',
+			'https://example.local/wp-json/wppb/v1/',
+			'nonce_value',
+			'0.1.0',
+			'https://example.local/wp-content/plugins/wp-page-builder/assets/css/frontend-base.css?ver=0.1.0',
+			'https://example.local/wp-content/plugins/wp-page-builder/assets/css/canvas-defaults.css?ver=0.1.0'
+		);
+
+		$this->assertSame(
+			'https://example.local/wp-content/plugins/wp-page-builder/assets/css/frontend-base.css?ver=0.1.0',
+			$config_with_css['frontendBaseCssUrl']
+		);
+		$this->assertSame(
+			'https://example.local/wp-content/plugins/wp-page-builder/assets/css/canvas-defaults.css?ver=0.1.0',
+			$config_with_css['canvasDefaultsCssUrl']
+		);
 	}
 }

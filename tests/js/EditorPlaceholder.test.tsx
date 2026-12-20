@@ -1,6 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { EditorPlaceholder } from '../../src/components/EditorPlaceholder';
 import { mountEditor } from '../../src/editor';
+import { useEditorStore } from '../../src/store/useEditorStore';
 
 describe( 'EditorPlaceholder', () => {
 	it( 'renders the ready message when a postId is provided', () => {
@@ -55,17 +56,19 @@ describe( 'EditorPlaceholder', () => {
 describe( 'mountEditor', () => {
 	afterEach( () => {
 		delete window.wppbEditorConfig;
+		useEditorStore.getState().resetStore();
 	} );
 
 	it( 'returns null when target container does not exist', () => {
 		expect( mountEditor( null ) ).toBeNull();
 	} );
 
-	it( 'mounts the placeholder using window.wppbEditorConfig when present', () => {
+	it( 'mounts EditorShell and hydrates the store from window.wppbEditorConfig', () => {
 		window.wppbEditorConfig = {
 			postId: 108,
 			postTitle: 'Home Page',
 			postStatus: 'publish',
+			canPublish: true,
 			backUrl:
 				'https://example.local/wp-admin/post.php?post=108&action=edit',
 		};
@@ -79,12 +82,14 @@ describe( 'mountEditor', () => {
 		} );
 
 		expect( root ).not.toBeNull();
+		expect( screen.getByTestId( 'wppb-editor-shell' ) ).toBeInTheDocument();
 		expect(
-			screen.getByTestId( 'wppb-editor-placeholder' )
+			screen.getByRole( 'heading', { name: 'Home Page' } )
 		).toBeInTheDocument();
-		expect(
-			screen.getByTestId( 'wppb-editor-post-summary' )
-		).toHaveTextContent( 'Home Page (#108) — publish' );
+		expect( screen.getByTestId( 'editor-post-status' ) ).toHaveTextContent(
+			'publish'
+		);
+		expect( useEditorStore.getState().document.documentId ).toBe( 108 );
 
 		act( () => {
 			root?.unmount();
@@ -103,9 +108,10 @@ describe( 'mountEditor', () => {
 		} );
 
 		expect( root ).not.toBeNull();
+		expect( useEditorStore.getState().document.documentId ).toBe( 204 );
 		expect(
-			screen.getByTestId( 'wppb-editor-post-summary' )
-		).toHaveTextContent( '#204' );
+			screen.getByRole( 'heading', { name: 'Page #204' } )
+		).toBeInTheDocument();
 
 		act( () => {
 			root?.unmount();

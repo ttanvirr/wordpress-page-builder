@@ -41,14 +41,18 @@ This document tracks significant product and technical decisions using lightweig
 ---
 
 ### ADR-005: Same-Origin Scaled Iframe Canvas + Drag-and-Drop Library Validation
-- **Status:** Proposed *(Requires Early Phase 02 Technical Spike)*
+- **Status:** Accepted *(Validated by `P02-T01` Spike)*
 - **Context:** Rendering the editing canvas inside a same-origin `<iframe>` via `ReactDOM.createPortal` provides true CSS `@media` query previews and rock-solid style isolation between editor chrome and page content. On `1280px`–`1440px` laptops, side panels (`560px`) leave `< 1025px` for the center stage, so Desktop mode must render at a virtual `1280px` width scaled with CSS `transform: scale(...)` to avoid triggering Tablet/Mobile media queries. Dragging items from the parent window into a scaled `<iframe>` requires reliable coordinate translation.
-- **Decision (Tentative):**
-  - Target a same-origin `<iframe>` canvas mounted via `ReactDOM.createPortal`, with automatic fit-to-stage scaling in Desktop mode and collapsible side panels.
-  - Run a focused spike at the **start of Phase 02** (before finalizing `IframeViewport`) to validate **`@dnd-kit/core` (MIT)** with scaled cross-iframe pointer coordinate translation for spotless `GPL-2.0-or-later` compatibility.
-  - Fallback Option A: Replace the iframe with a scoped container if cross-iframe pointer bridging proves brittle—**explicitly noting** that CSS `@media` queries will no longer trigger on container resize, requiring CSS Container Queries (`@container`) or device-scoped editor styles.
-  - Fallback Option B: Evaluate `@atlaskit/pragmatic-drag-and-drop` (Apache-2.0 — note GPLv3 license implications in `docs/COPYRIGHT_AND_LICENSING.md`) only if native cross-iframe DnD proves essential and licensing is explicitly approved.
-- **Consequences:** Resolves the canvas + DnD architecture before Phase 02 code is locked in, eliminating Phase 02→03 rework.
+- **Decision:**
+  - Use a same-origin `about:blank` `<iframe>` canvas mounted via `ReactDOM.createPortal`, with automatic fit-to-stage scaling in Desktop mode (`1280px` virtual width) and collapsible side panels.
+  - Use **`@dnd-kit/core` (`6.3.1`, MIT)** for spotless `GPL-2.0-or-later` compatibility, paired with the validated bridge in `src/canvas/iframeCoordinates.ts` and `src/canvas/iframeDndBridge.ts`:
+    1. **Plain enumerable `ClientRect` measurements (`toClientRect`):** Never return native `DOMRect` instances from `measuring.*.measure`, because `DOMRect` getters are non-enumerable and `@dnd-kit/core`'s `{ ...rect }` spread yields `{}` in real browsers (even though jsdom's plain-object fallback masks it).
+    2. **Scaled coordinate bridge (`ScaledIframePointerSensor`):** Translate `pointerdown`/`pointermove` coordinates from iframe-local CSS pixels into parent-viewport space via `iframeToParentPoint()` and attach listeners to both originating and parent documents.
+    3. **Parent drag shield & scroll sync:** Render an invisible pointer-capture shield over the iframe strictly during parent-originated drags, use `nestedPointerWithin` (preferring highest `data.depth` then smallest area) for nested containers, and trigger `measureDroppableContainers()` on iframe scroll.
+- **Validation Evidence (`P02-T01`):**
+  - Real Chrome tests passed Desktop `1280px` at `73%` scale staying `>1024px` (`matchMedia`), Tablet `<=1024px`, Mobile `<=767px`, Parent → Iframe (`zone-a`), Iframe → Iframe nested reparenting (`item-3` → `zone-nested`), Parent → Nested (`zone-nested` at `100%`), and Parent → Scrolled below-fold (`zone-c` at `100%`).
+  - *Caveat:* Automated `mcp_chrome_devtools_drag` adds unscaled `y` offsets inside CSS-transformed iframes, so manual human pointer drag confirmation at scaled Desktop should also be included during Phase 02 LocalWP testing.
+- **Consequences:** Resolves the canvas + DnD architecture cleanly with zero Apache-2.0/GPLv3 friction and locks in reusable helpers for `IframeViewport` and Phase 03.
 
 ---
 
@@ -134,6 +138,6 @@ This document tracks significant product and technical decisions using lightweig
 | **PD-01** | Final commercial product name, plugin slug, and domain (trademark cleared) | Keep provisional `WP Page Builder` / `wp-page-builder` through MVP; rename before public launch *(Confirmed for MVP)* | Before public release |
 | **PD-02** | `post_content` behavior when saving a builder page | Keep `_wppb_document` as source of truth and leave original `post_content` untouched (or optionally write clean stripped fallback HTML for SEO/deactivation resilience) | Phase 06 (Persistence) |
 | **PD-03** | Supported post types in MVP | **Resolved:** Enable `page` by default, filterable via `wppb_supported_post_types` (implemented in `P01-T01`) | Resolved (`P01-T01`) |
-| **PD-04** | Cross-iframe DnD validation (`ADR-005`) | Prototype `@dnd-kit/core` + same-origin scaled iframe at the start of Phase 02 before finalizing `IframeViewport` | Phase 02 (Editor Shell) |
+| **PD-04** | Cross-iframe DnD validation (`ADR-005`) | **Resolved:** Validated `@dnd-kit/core` (`6.3.1`, MIT) + scaled same-origin iframe via `toClientRect`, `ScaledIframePointerSensor`, parent drag shield, and `nestedPointerWithin` (`P02-T01`) | Resolved (`P02-T01`) |
 | **PD-05** | Uninstall data retention policy (`ADR-008`) | **Resolved:** Preserve `_wppb_document` post meta on uninstall by default; clean up plugin options/transients (implemented in `P01-T01`) | Resolved (`P01-T01`) |
 | **PD-06** | Page template width / full-width canvas mode | Render inside active theme's `the_content` container by default in MVP; evaluate adding an optional bundled "Blank Canvas" page template in Phase 07/10 | Phase 07 (Frontend Renderer) |

@@ -1,0 +1,56 @@
+/**
+ * WP Page Builder — Minimal Scoped Frontend Base Stylesheet
+ *
+ * Every selector MUST stay strictly scoped under `.wppb-document` so active
+ * WordPress themes and third-party plugins are never affected.
+ */
+
+.wppb-document,
+.wppb-document *,
+.wppb-document *::before,
+.wppb-document *::after {
+	box-sizing: border-box;
+}
+
+.wppb-document {
+	width: 100%;
+	min-width: 0;
+}
+
+.wppb-document .wppb-container {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.wppb-document .wppb-element {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.wppb-document .wppb-image-img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.wppb-document .wppb-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.wppb-document .wppb-divider-line {
+	border: 0;
+	border-top: 1px solid #cbd5e1;
+	margin: 0;
+}
+
+.wppb-document .wppb-icon-svg {
+	display: inline-flex;
+	line-height: 0;
+	flex-shrink: 0;
+}

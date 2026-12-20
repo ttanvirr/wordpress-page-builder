@@ -1,11 +1,12 @@
 <?php
 /**
- * Plugin Name:       WP Page Builder
+ * Plugin Name:       TAS Page Builder
  * Description:       An original visual page builder for WordPress with scoped, server-rendered frontend output.
  * Version:           0.1.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
- * Author:            WP Page Builder Contributors
+ * Author:            Artisan Tanvir
+ * Update URI:        false
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wp-page-builder

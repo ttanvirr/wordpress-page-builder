@@ -178,9 +178,11 @@ final class EditorPage {
 	 * @param bool   $can_publish    Whether current user can publish this post type.
 	 * @param string $back_url       URL to return to the standard WordPress editor or list table.
 	 * @param string $preview_url    URL to preview/view the post.
-	 * @param string $rest_url       Base REST API URL for `wppb/v1/`.
-	 * @param string $rest_nonce     WordPress `wp_rest` nonce.
-	 * @param string $plugin_version Plugin version string.
+	 * @param string $rest_url                Base REST API URL for `wppb/v1/`.
+	 * @param string $rest_nonce              WordPress `wp_rest` nonce.
+	 * @param string $plugin_version          Plugin version string.
+	 * @param string $frontend_base_css_url   Optional URL to `assets/css/frontend-base.css` loaded inside iframe.
+	 * @param string $canvas_defaults_css_url Optional URL to `assets/css/canvas-defaults.css` loaded inside iframe.
 	 * @return array<string, mixed>
 	 */
 	public static function build_editor_config(
@@ -192,18 +194,22 @@ final class EditorPage {
 		string $preview_url,
 		string $rest_url,
 		string $rest_nonce,
-		string $plugin_version
+		string $plugin_version,
+		string $frontend_base_css_url = '',
+		string $canvas_defaults_css_url = ''
 	): array {
 		return array(
-			'postId'        => $post_id,
-			'postTitle'     => $post_title,
-			'postStatus'    => $post_status,
-			'canPublish'    => $can_publish,
-			'backUrl'       => $back_url,
-			'previewUrl'    => $preview_url,
-			'restUrl'       => $rest_url,
-			'restNonce'     => $rest_nonce,
-			'pluginVersion' => $plugin_version,
+			'postId'               => $post_id,
+			'postTitle'            => $post_title,
+			'postStatus'           => $post_status,
+			'canPublish'           => $can_publish,
+			'backUrl'              => $back_url,
+			'previewUrl'           => $preview_url,
+			'restUrl'              => $rest_url,
+			'restNonce'            => $rest_nonce,
+			'pluginVersion'        => $plugin_version,
+			'frontendBaseCssUrl'   => $frontend_base_css_url,
+			'canvasDefaultsCssUrl' => $canvas_defaults_css_url,
 		);
 	}
 
@@ -288,6 +294,16 @@ final class EditorPage {
 			true
 		);
 
+		$editor_style_path = WPPB_PLUGIN_DIR . 'build/editor.css';
+		if ( file_exists( $editor_style_path ) && is_readable( $editor_style_path ) ) {
+			wp_enqueue_style(
+				self::SCRIPT_HANDLE,
+				WPPB_PLUGIN_URL . 'build/editor.css',
+				array(),
+				$asset_meta['version']
+			);
+		}
+
 		if ( function_exists( 'wp_set_script_translations' ) ) {
 			wp_set_script_translations( self::SCRIPT_HANDLE, 'wp-page-builder' );
 		}
@@ -306,6 +322,9 @@ final class EditorPage {
 			? (string) get_permalink( $post_id )
 			: (string) get_preview_post_link( $post_id );
 
+		$frontend_base_css_url   = WPPB_PLUGIN_URL . 'assets/css/frontend-base.css?ver=' . rawurlencode( WPPB_VERSION );
+		$canvas_defaults_css_url = WPPB_PLUGIN_URL . 'assets/css/canvas-defaults.css?ver=' . rawurlencode( WPPB_VERSION );
+
 		$config = self::build_editor_config(
 			$post_id,
 			get_the_title( $post ),
@@ -315,7 +334,9 @@ final class EditorPage {
 			esc_url_raw( $preview_url ),
 			esc_url_raw( rest_url( 'wppb/v1/' ) ),
 			wp_create_nonce( 'wp_rest' ),
-			WPPB_VERSION
+			WPPB_VERSION,
+			esc_url_raw( $frontend_base_css_url ),
+			esc_url_raw( $canvas_defaults_css_url )
 		);
 
 		$encoded_config = wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP );

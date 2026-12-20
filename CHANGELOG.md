@@ -8,6 +8,42 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Phase 03 — Layout Engine *(Implementation Complete — Pending LocalWP Verification)*
+
+#### Added (`P03-T02`)
+- Pure drop-intent resolution engine (`src/canvas/dropIntent.ts`: `computeDropIntent`, `getParentAxis`, `resolvePostRemovalIndex`, `isSameDropIntent`).
+- Recursive nestable flexbox `Container` renderer (`src/canvas/ContainerElement.tsx`) with allowlisted semantic tags, hover/selected outlines, floating action pill (`Select Parent`, `Duplicate`, `Delete`), empty drop zone, and `2px`/`3px` `#0ea5e9` drop indicators.
+- Wired `@dnd-kit/core` + `ADR-005` cross-iframe bridge (`ScaledIframePointerSensor` with click suppressor, `createIframeAwareMeasure`, `nestedPointerWithin`, `IframeScrollSync`, parent drag shield, `<DragOverlay>`) into `EditorShell`, `IframeViewport`, and draggable/clickable `LeftPanel` `Container` card.
+- Minimal selected `Container` controls in `RightPanel` (Label, HTML Tag, Flex Direction `Column`/`Row`, Nesting Depth readout, quick actions) and `updateElement()` helper in `operations.ts` / `useEditorStore.ts`.
+- Editor-only canvas container/selection/indicator styles in `assets/css/canvas-defaults.css` (keeping `assets/css/frontend-base.css` untouched).
+- Unit/component tests (`tests/js/dropIntent.test.ts`, expanded `tests/js/EditorShell.test.tsx`).
+
+#### Removed (`P03-T02`)
+- Removed obsolete `src/canvas/IframeDndSpike.tsx` and `tests/js/IframeDndSpike.test.tsx` spike harness after integrating into `EditorShell` and `IframeViewport`.
+
+#### Added (`P03-T01`)
+- Schema-compliant element ID generator and validator (`src/utils/id.ts`, `/^el_[a-z0-9]{8,16}$/`).
+- Pure React-free immutable document engine (`src/document/operations.ts`: `createContainerElement`, `insertElement`, `moveElement`, `removeElement`, `duplicateElement`, `getElementDepth`, `getSubtreeMaxHeight`, `getDescendantIds`, `isDescendant`, `validateDocumentInvariants`, max depth `10`, cycle prevention, orphan-free deletion).
+- Layout mutation actions wired into `useEditorStore` (`addRootContainer`, `insertElement`, `moveElement`, `removeElement`, `duplicateElement`, `selectParent`).
+- Unit tests (`tests/js/documentOperations.test.ts`, expanded `tests/js/useEditorStore.test.ts`).
+
+### Phase 02 — Editor Shell *(Implementation Complete — Pending LocalWP Verification)*
+
+#### Added (`P02-T02`)
+- Scoped structural base stylesheet (`assets/css/frontend-base.css`, strictly under `.wppb-document`) and neutral editor iframe defaults (`assets/css/canvas-defaults.css`).
+- Original light-neutral editor design tokens (`src/styles/tokens.css`) and workbench stylesheet (`src/styles/editor.css`) implementing the full-viewport `EditorShell` layout.
+- Normalized `v1.0.0` document skeleton types (`src/types/document.ts`) and Zustand store skeleton (`src/store/useEditorStore.ts`).
+- `EditorShell`, `TopToolbar` (Back to WordPress, panel toggles, title/status badge, Desktop/Tablet/Mobile viewport switcher with live auto-fit scale readout, Preview, placeholder Save Draft/Publish/Update), collapsible `LeftPanel` searchable catalog preview, collapsible `RightPanel` ("Page Settings" empty state), and isolated portal `IframeViewport` with auto-fit scaling and empty-canvas onboarding.
+- Added `zustand` (`5.1.0`, MIT) and `lucide-react` (`1.94.0`, ISC), updated `docs/COPYRIGHT_AND_LICENSING.md`, and wired `build/editor.css` + iframe stylesheet URLs in `includes/Admin/EditorPage.php`.
+- Unit and component tests (`tests/js/useEditorStore.test.ts`, `tests/js/EditorShell.test.tsx`, updated `tests/js/EditorPlaceholder.test.tsx` and `tests/php/Unit/AdminIntegrationTest.php`).
+
+#### Added (`P02-T01`)
+- Cross-iframe coordinate translation utilities (`src/canvas/iframeCoordinates.ts`) including `toClientRect()` plain enumerable rects to prevent `@dnd-kit/core`'s `{ ...domRect }` spread bug in real browsers.
+- Reusable `@dnd-kit/core` scaled same-origin iframe bridge (`src/canvas/iframeDndBridge.ts`: `ScaledIframePointerSensor`, `createIframeAwareMeasure`, `nestedPointerWithin`, `isNodeInIframe`) and isolated spike harness (`src/canvas/IframeDndSpike.tsx`).
+- Jest unit tests (`tests/js/iframeCoordinates.test.ts`, `tests/js/iframeDndBridge.test.ts`, `tests/js/IframeDndSpike.test.tsx`).
+- Added `@dnd-kit/core` (`6.3.1`, MIT) and recorded its license in `docs/COPYRIGHT_AND_LICENSING.md`.
+- Validated `ADR-005` / `PD-04` in real Chrome and updated `docs/DECISIONS.md` to Accepted.
+
 ### Phase 01 — Plugin Foundation *(Implementation Complete — Pending PHP/LocalWP Verification)*
 
 #### Added (`P01-T02`)
